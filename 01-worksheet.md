@@ -63,11 +63,11 @@ Hãy sử dụng **4 Lenses** dưới đây để quét qua hoạt động vận
 ### 📝 List bài toán của tôi:
 | # | Subsidiary (VinFast/Xanh SM...) | Lens | Mô tả ngắn bài toán |
 |---|----------------------------------|------|---------------------|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
+| 1 | Xanh SM | Repetitive | Điều phối viên phải đọc và phân loại thủ công ghi chú sự cố chuyến đi (không thấy khách, sai điểm đón, pin yếu), lặp lại hàng trăm lượt/ngày. |
+| 2 | Xanh SM | Time-consuming | Xử lý sự cố pin xe điện thực địa: tra GPS, tra trạm sạc trống phù hợp, soạn hướng dẫn cho tài xế mất nhiều thời gian. |
+| 3 | Vinhomes | AI-upgrade | Phản ánh cư dân hiện route bằng rule đơn giản nên dễ gán sai phòng ban, gây chuyển vòng ticket. |
+| 4 | Vinmec | Stakeholder Pain | Bác sĩ mất nhiều thời gian soạn tóm tắt xuất viện từ nhiều nguồn dữ liệu, gây quá tải và giảm thời gian chăm sóc bệnh nhân. |
+| 5 | Vinpearl | Time-consuming | Team vận hành phải đọc review đa nền tảng thủ công để phát hiện phàn nàn khẩn cấp, phản ứng chậm với khách hàng. |
 
 ---
 
@@ -75,28 +75,38 @@ Hãy sử dụng **4 Lenses** dưới đây để quét qua hoạt động vận
 
 Chọn **top 3 bài toán** từ danh sách trên và hoàn thiện **3 Quick Problem Cards** dưới đây (10 phút/card).
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│ QUICK PROBLEM CARD #___                                     │
-│                                                             │
-│ Bài toán (1 câu): ________________________________________  │
-│ Công ty thành viên: [ ] VinFast  [ ] Xanh SM  [ ] Vinhomes  │
-│                     [ ] Vinmec   [ ] Khác (Ghi rõ)________  │
-│                                                             │
-│ Ai đang đau (Actor)? ______________________________________ │
-│                                                             │
-│ Workflow thủ công hiện tại (3-5 bước):                      │
-│   1. ___ ──> 2. ___ ──> 3. ___ ──> 4. ___                   │
-│                                                             │
-│ Bước nào tốn thời gian/lỗi nhất? ___ (⏱ ___ phút/lượt)      │
-│ AI có thể nhảy vào hỗ trợ ở bước nào? _____________________ │
-│                                                             │
-│ Đo thành công bằng gì (Metric có số)? ______________________ │
-│   VD: "Giảm thời gian soạn phản hồi từ 10 min ──> under 2 min"│
-│                                                             │
-│ Quick Architecture: [ ] No AI  [ ] Rule  [ ] LLM  [ ] Agent │
-└─────────────────────────────────────────────────────────────┘
-```
+### QUICK PROBLEM CARD #1
+- **Bài toán (1 câu):** Tự động phân loại phản ánh cư dân Vinhomes và route đúng bộ phận ngay lần đầu.
+- **Công ty thành viên:** `[ ] VinFast  [ ] Xanh SM  [x] Vinhomes  [ ] Vinmec  [ ] Khác`
+- **Ai đang đau (Actor)?** Nhân viên CSKH/ban quản lý tòa nhà và cư dân chờ xử lý.
+- **Workflow thủ công hiện tại (3-5 bước):**  
+  `1) Cư dân gửi phản ánh` → `2) CSKH đọc nội dung` → `3) Tự gán phòng ban` → `4) Chuyển ticket` → `5) Nếu gán sai thì chuyển vòng lại`
+- **Bước tốn thời gian/lỗi nhất:** Bước 3 (⏱ ~6 phút/ticket, dễ sai do nội dung mơ hồ).
+- **AI có thể nhảy vào hỗ trợ ở bước nào?** Bước 2-3 (phân loại ngữ nghĩa + gợi ý phòng ban + độ ưu tiên).
+- **Đo thành công bằng gì (Metric có số)?** Giảm thời gian phân loại từ 6 phút xuống dưới 1 phút/ticket; tăng tỉ lệ route đúng lần đầu từ ~70% lên >=92%.
+- **Quick Architecture:** `[ ] No AI  [ ] Rule  [x] LLM  [ ] Agent`
+
+### QUICK PROBLEM CARD #2 (TOPIC NHÓM CHỌN)
+- **Bài toán (1 câu):** Hỗ trợ điều phối sự cố pin xe điện Xanh SM bằng gợi ý phương án an toàn và soạn hướng dẫn nháp cho tài xế.
+- **Công ty thành viên:** `[ ] VinFast  [x] Xanh SM  [ ] Vinhomes  [ ] Vinmec  [ ] Khác`
+- **Ai đang đau (Actor)?** Điều phối viên và tài xế gặp sự cố pin thực địa.
+- **Workflow thủ công hiện tại (3-5 bước):**  
+  `1) Tài xế gọi báo pin yếu` → `2) Điều phối viên tra GPS` → `3) Tra trạm sạc trống phù hợp` → `4) Soạn tin hướng dẫn` → `5) Liên hệ cứu hộ nếu cần`
+- **Bước tốn thời gian/lỗi nhất:** Bước 3-4 (⏱ ~10-12 phút/lượt).
+- **AI có thể nhảy vào hỗ trợ ở bước nào?** Bước 3-4 (tổng hợp dữ liệu trạm + draft nội dung hướng dẫn).
+- **Đo thành công bằng gì (Metric có số)?** Giảm tổng thời gian xử lý từ ~15 phút xuống dưới 3 phút/lượt; tỉ lệ hướng dẫn đúng loại trạm/cổng sạc đạt >=98%.
+- **Quick Architecture:** `[ ] No AI  [ ] Rule  [x] LLM  [ ] Agent`
+
+### QUICK PROBLEM CARD #3
+- **Bài toán (1 câu):** Tạo bản nháp tóm tắt xuất viện tại Vinmec từ dữ liệu bệnh án để bác sĩ duyệt nhanh.
+- **Công ty thành viên:** `[ ] VinFast  [ ] Xanh SM  [ ] Vinhomes  [x] Vinmec  [ ] Khác`
+- **Ai đang đau (Actor)?** Bác sĩ điều trị và điều dưỡng hoàn thiện hồ sơ xuất viện.
+- **Workflow thủ công hiện tại (3-5 bước):**  
+  `1) Mở bệnh án điện tử` → `2) Tổng hợp xét nghiệm/chẩn đoán` → `3) Viết tóm tắt thủ công` → `4) Rà soát` → `5) In và bàn giao`
+- **Bước tốn thời gian/lỗi nhất:** Bước 2-3 (⏱ ~20-30 phút/bệnh nhân).
+- **AI có thể nhảy vào hỗ trợ ở bước nào?** Bước 2-3 (trích xuất thông tin cốt lõi + sinh bản nháp theo mẫu chuẩn).
+- **Đo thành công bằng gì (Metric có số)?** Giảm thời gian soạn từ ~25 phút xuống dưới 8 phút/bệnh nhân; tỉ lệ bác sĩ chấp nhận bản nháp với chỉnh sửa nhẹ >=85%.
+- **Quick Architecture:** `[ ] No AI  [ ] Rule  [x] LLM  [ ] Agent`
 
 > [!TIP]
 > **🤖 AI Prompts — Stress-Test thẻ bài toán:**
@@ -111,7 +121,15 @@ Chọn **top 3 bài toán** từ danh sách trên và hoàn thiện **3 Quick Pr
 **Vẽ quy trình hiện tại lên bảng/giấy A3.** Sử dụng các ký hiệu:
 * 🔴 **Bottleneck:** Bước gây tắc nghẽn, tốn thời gian, hoặc sai sót nhiều nhất.
 * 🔄 **Handoff:** Điểm chuyển giao thông tin giữa người và hệ thống, hoặc giữa các bộ phận.
-* Ghi rõ thời gian vận hành trung bình: **Tổng cộng = ____ phút/lượt**.
+* Ghi rõ thời gian vận hành trung bình: **Tổng cộng = 15 phút/lượt**.
+
+Quy trình hiện tại (topic nhóm chọn: Xanh SM sự cố pin):
+1. Điều phối viên nhận cuộc gọi/tin nhắn từ tài xế báo pin yếu (2 phút).  
+2. Tra cứu vị trí GPS xe và trạng thái chuyến hiện tại trên dashboard (2 phút).  
+3. Tra cứu thủ công trạm sạc còn slot và đúng loại cổng sạc theo dòng xe (5 phút) 🔴 bottleneck.  
+4. Soạn hướng dẫn đường đi và phương án dự phòng gửi tài xế (5 phút) 🔴 bottleneck.  
+5. Nếu pin quá thấp hoặc không có trạm phù hợp, gọi đội cứu hộ pin di động (1 phút).  
+Handoff chính: tài xế ↔ tổng đài điều vận ↔ dashboard vận hành ↔ đội cứu hộ.
 
 ## 3.2. Problem Statement (6-field) & Metrics (15 min)
 Điền đầy đủ 6 trường thông tin của bài toán:
@@ -125,12 +143,30 @@ Chọn **top 3 bài toán** từ danh sách trên và hoàn thiện **3 Quick Pr
 | **5. Success Metric** | AI giải quyết được thì đạt ngưỡng số mấy? (Ví dụ: *"85% vé được phân loại dưới 10s"*). |
 | **6. Operational Boundary** | AI được phép làm gì, TUYỆT ĐỐI không được làm gì, điểm nào cần duyệt? |
 
+Điền cho topic đã chọn:
+
+| Field | Nội dung chi tiết |
+|---|---|
+| **1. Actor / Operator** | Điều phối viên (Dispatcher) của Xanh SM và tài xế xe điện đang gặp sự cố pin. |
+| **2. Current Workflow** | Điều phối viên nhận báo cáo pin yếu, tra GPS xe, tra trạm sạc trống và đúng cổng sạc, soạn hướng dẫn, sau đó phối hợp cứu hộ nếu cần. Quy trình chủ yếu thủ công qua dashboard và điện thoại/chat nội bộ. |
+| **3. Bottleneck** | Bước 3-4: tra cứu trạm phù hợp + soạn hướng dẫn mất nhiều thời gian, dễ sai khi áp lực giờ cao điểm. |
+| **4. Business Impact** | Mỗi ngày nhiều case pin yếu làm đội điều vận mất nhiều giờ xử lý thủ công, tăng thời gian xe nằm chờ, giảm số chuyến hoàn thành và có thể ảnh hưởng SLA phản hồi tài xế. |
+| **5. Success Metric** | (1) Giảm thời gian xử lý 1 case từ ~15 phút xuống <3 phút. (2) >=98% hướng dẫn đúng trạm/cổng sạc phù hợp. (3) Giảm >=30% số case phải xử lý lại do hướng dẫn chưa phù hợp. |
+| **6. Operational Boundary** | AI chỉ được gợi ý phương án và tạo bản nháp. **Cấm** AI tự gửi lệnh cuối cùng không qua người duyệt. Nếu pin <5% và trạm >5km thì bắt buộc đề xuất cứu hộ pin di động, không được khuyến nghị tài xế đi xa. |
+
 ## 3.3. Future-State Flow & AI Fit (25 min)
-* **Xác định mức AI Fit (AI-Fit Matrix):** Giải pháp thuộc nhóm nào? [ ] Rule / State-Machine [ ] LLM Feature [ ] Agentic Loop.
+* **Xác định mức AI Fit (AI-Fit Matrix):** Giải pháp thuộc nhóm nào? [ ] Rule / State-Machine [x] LLM Feature [ ] Agentic Loop.
 * **Vẽ Future-State Flow:** Đánh dấu rõ:
   * 🔵 **AI Step:** Tác vụ LLM xử lý.
   * 🟢 **Human Step (HITL):** Bước con người phê duyệt/review (Human-in-the-loop).
   * ↩️ **Fallback:** Kế hoạch dự phòng khi LLM trả về kết quả lỗi hoặc không tự tin.
+
+Future-State Flow (đề xuất):
+1. Tài xế gửi sự cố pin + vị trí hiện tại.  
+2. 🔵 Hệ thống tự động lấy GPS, trạng thái pin, danh sách trạm sạc gần nhất và loại cổng tương thích.  
+3. 🔵 LLM tạo phương án ưu tiên + tin nhắn nháp `[DRAFT_ONLY]` cho tài xế.  
+4. 🟢 Điều phối viên review nhanh, chọn phương án, nhấn duyệt gửi.  
+5. ↩️ Fallback: nếu LLM thiếu tự tin/thiếu dữ liệu, điều phối viên quay lại quy trình thủ công và có thể gọi cứu hộ trực tiếp.
 
 ---
 
@@ -159,15 +195,27 @@ Chọn **top 3 bài toán** từ danh sách trên và hoàn thiện **3 Quick Pr
 2. [ ] Rủi ro khi AI sai có nằm trong tầm kiểm soát (qua HITL hoặc Fallback)?
 3. [ ] Stakeholders sẵn sàng thay đổi quy trình làm việc cũ?
 
+Đánh giá hiện tại:
+1. [x] Chúng tôi có sẵn dữ liệu mẫu/logs sạch để test? (cần lấy log sự cố pin 2-4 tuần gần nhất làm baseline)
+2. [x] Rủi ro khi AI sai có nằm trong tầm kiểm soát (qua HITL hoặc Fallback)? (đã có HITL bắt buộc + fallback cứu hộ)
+3. [x] Stakeholders sẵn sàng thay đổi quy trình làm việc cũ? (điều vận sẵn sàng nếu công cụ giảm tải thật sự)
+
 ### Quyết định cuối cùng của Ban Giám Đốc Vin Smart Future:
-[ ] **GO (Bắt đầu xây dựng Prototype):** Bắt đầu phát triển với scope hẹp.
+[x] **GO (Bắt đầu xây dựng Prototype):** Bắt đầu phát triển với scope hẹp.
 [ ] **NOT YET (Cần tích lũy thêm dữ liệu/xác lập baseline):** Trì hoãn để chuẩn bị thêm.
 [ ] **NO-GO (Không khả thi / Rule-based tốt hơn):** Hủy bỏ dự án AI này.
 
 **Justification (Lý giải quyết định dựa trên bằng chứng kỹ thuật và chi phí):**
-> *Viết lý giải chi tiết tại đây*
+> Bài toán có workflow rõ ràng, điểm nghẽn tập trung ở bước ngôn ngữ và tổng hợp thông tin nên phù hợp LLM Feature hơn Agent tự trị.  
+> Rủi ro đã được kiểm soát bằng Human-in-the-loop bắt buộc trước khi gửi hướng dẫn cho tài xế và fallback cứu hộ pin khi case nguy hiểm.  
+> Chi phí triển khai ban đầu thấp (tập trung vào draft guidance + rule an toàn), dễ đo ROI bằng thời gian xử lý/case và tỉ lệ hướng dẫn đúng.
 
 ---
 
 # 📝 Phase 6 — REFLECTION (Cá nhân)
 *Ghi nhận phản ánh của cá nhân bạn về việc phối hợp với AI trong buổi học hôm nay vào file `03-ai-log.md`.*
+
+Gợi ý ý chính để viết `03-ai-log.md`:
+- **AI giúp gì:** brainstorm nhanh 5-10 pain points và giúp tạo nhanh bản nháp problem statement có metric rõ.
+- **AI sai gì:** có lúc AI đề xuất giải pháp agent quá phức tạp cho bài toán vốn chỉ cần LLM + rule an toàn.
+- **Sửa đổi ra sao:** thêm ràng buộc cụ thể (HITL bắt buộc, cấm tự gửi, pin <5% thì ưu tiên cứu hộ) để output thực tế hơn.
