@@ -56,7 +56,7 @@ Hãy mở terminal đã kích hoạt `(.venv)` và chạy lệnh nạp khóa tư
 ### 🪟 Trên Windows:
 *   **Nếu dùng PowerShell (Mặc định của VS Code / Cursor):**
     ```powershell
-    $env:GEMINI_API_KEY="AQ.Axxxxx"
+    $env:GEMINI_API_KEY=""
     ```
 *   **Nếu dùng Command Prompt (CMD):**
     ```cmd
